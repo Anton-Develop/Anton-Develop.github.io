@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anton Develop — НейроТренер и логические игры для Android</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1100px,90%);background:#f8f7f1;color:#17253d;font:17px/1.55 Arial,sans-serif}header,footer,article,main{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer{padding:24px 0}header{border-bottom:1px solid #ccd1cf}b{letter-spacing:-1px;font-size:22px}b span{color:#5146ce}a{color:inherit;text-underline-offset:5px}main{padding:7vh 0}section{max-width:500px}small{font:bold 12px monospace;letter-spacing:1.6px}h1{font-size:clamp(36px,6vw,78px);letter-spacing:-.065em;line-height:1;margin:22px 0}p{color:#4e5b6e;margin:16px 0 28px}.cta,button{display:inline-block;border-radius:14px;background:#5146ce;color:white;text-decoration:none;padding:15px 22px;font:bold 16px Arial;border:none;cursor:pointer}aside{background:#17253d;color:white;padding:36px;border-radius:32px;text-align:center;width:46%;box-shadow:7px 8px #bbb7fa}aside p{color:#e2e4fb}strong{display:block;font-size:clamp(32px,5vw,62px);line-height:1.25;color:#61e5ae;margin:32px auto;letter-spacing:-.04em}button{background:#344561;padding:14px 12px;margin:3px}button:hover,.cta:hover{background:#6658f6}output{display:block;margin-top:18px;min-height:27px;color:#d7d4ff}article{padding:30px;background:#e7e5ff;border-radius:24px}h2{margin:0;letter-spacing:-1px}article p{margin:4px 0}footer{font-size:14px;flex-wrap:wrap}@media(max-width:850px){main,article{flex-direction:column;align-items:stretch}aside{width:100%;padding:26px 10px}section{max-width:none}main{padding:36px 0}header{font-size:14px}b{font-size:18px}button{font-size:14px;padding:13px 8px}article a{align-self:start}}
+</style>
+<header><b><span>◈</span> Anton Develop</b><a href="#contact">Поддержка</a></header>
+<main><section><small>ИГРЫ ДЛЯ ANDROID</small><h1>НейроТренер</h1>
+<p>Семь игр на внимание, память и скорость счёта. Ищите числа в таблицах Шульте, собирайте анаграммы и сравнивайте свои результаты по дням.</p>
+<a class="cta" href="https://www.rustore.ru/catalog/app/com.example.stroop_new">Скачать в RuStore ↗</a></section>
+<aside><small>ТЕСТ СТРУПА · ДЕМО</small><p>Каким цветом написано слово?</p>
+<strong>КРАСНЫЙ</strong><button>Синий</button><button>Красный</button><button>Зелёный</button><output aria-live="polite">Выберите цвет букв</output></aside></main>
+<article><div><h2>Логические игры</h2><p>Ещё одна коллекция головоломок от Anton Develop.</p></div><a href="https://www.rustore.ru/catalog/app/com.logicgames.logic_games_new">Открыть в RuStore ↗</a></article>
+<footer id="contact">© Антон Гуменников<a href="mailto:antongumennikov@yandex.ru">antongumennikov@yandex.ru</a><a href="app-ads.txt">app-ads.txt</a></footer>
+<script>
+const word=document.querySelector('strong'),out=document.querySelector('output'),buttons=[...document.querySelectorAll('button')];
+let color=2,score=0;
+buttons.forEach((button,i)=>button.onclick=()=>{
+if(i!==color){out.textContent='Попробуйте ещё раз. Смотрите на буквы.';return}
+out.textContent='Верно! Правильных ответов — '+ ++score;
+color=(color+1+Math.floor(Math.random()*2))%3;
+word.style.color=['#73bdff','#ff7979','#61e5ae'][color];
+word.textContent=buttons[(color+1+Math.floor(Math.random()*2))%3].textContent.toUpperCase();
+});
+</script></html>
